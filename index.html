@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeTrack | Coding Progress Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <h2 class="logo">CodeTrack<span>.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#problems" class="nav-link">▤ My Problems</a>
+            <a href="#analytics" class="nav-link">◷ Analytics</a>
+            <a href="#goals" class="nav-link">◎ Daily Goals</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <h3>Keep going!</h3>
+            <p>Small steps lead to big achievements.</p>
+        </div>
+    </aside>
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL CODING SPACE</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Track your coding journey, one problem at a time.</p>
+            </div>
+            <button class="primary-btn" id="openFormBtn">+ Add Problem</button>
+        </header>
+        <section class="stats-grid">
+            <div class="stat-card purple">
+                <p>Total Solved</p>
+                <h2 id="totalCount">0</h2>
+                <small>All coding problems</small>
+            </div>
+
+            <div class="stat-card green">
+                <p>Easy</p>
+                <h2 id="easyCount">0</h2>
+                <small>Easy problems</small>
+            </div>
+
+            <div class="stat-card orange">
+                <p>Medium</p>
+                <h2 id="mediumCount">0</h2>
+                <small>Medium problems</small>
+            </div>
+
+            <div class="stat-card red">
+                <p>Hard</p>
+                <h2 id="hardCount">0</h2>
+                <small>Hard problems</small>
+            </div>
+        </section>
+        <section class="content-section" id="problems">
+            <div class="section-header">
+                <div>
+                    <h2>My Coding Problems</h2>
+                    <p>Manage and organize your solved questions.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="searchInput"
+                       placeholder="Search problems...">
+
+                <select id="difficultyFilter">
+                    <option value="">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+
+                <select id="topicFilter">
+                    <option value="">All Topics</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Problem Name</th>
+                            <th>Topic</th>
+                            <th>Difficulty</th>
+                            <th>Platform</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="problemTable">
+                    </tbody>
+                </table>
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">⌘</div>
+                    <h3>No problems found</h3>
+                    <p>Add your first coding problem to start tracking progress.</p>
+                </div>
+            </div>
+        </section>
+        <section class="bottom-grid" id="analytics">
+
+            <div class="content-section analytics-card">
+                <h2>Progress Overview</h2>
+                <p>Your problem-solving distribution.</p>
+
+                <div class="progress-row">
+                    <div class="progress-label">
+                        <span>Easy</span>
+                        <span id="easyPercent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill easy-fill" id="easyBar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-row">
+                    <div class="progress-label">
+                        <span>Medium</span>
+                        <span id="mediumPercent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill medium-fill" id="mediumBar"></div>
+                    </div>
+                </div>
+
+                <div class="progress-row">
+                    <div class="progress-label">
+                        <span>Hard</span>
+                        <span id="hardPercent">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill hard-fill" id="hardBar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section goal-card" id="goals">
+                <h2>Daily Goal</h2>
+                <p>Set a target for your daily practice.</p>
+
+                <div class="goal-number">
+                    <span id="todayCount">0</span>
+                    <span class="goal-divider">/</span>
+                    <span id="goalTarget">3</span>
+                </div>
+
+                <div class="progress-track goal-track">
+                    <div class="progress-fill goal-fill" id="goalBar"></div>
+                </div>
+
+                <p id="goalMessage">Keep practising to reach your goal!</p>
+
+                <div class="goal-controls">
+                    <label for="goalInput">Daily target</label>
+                    <input type="number" id="goalInput" min="1" max="100" value="3">
+                    <button class="secondary-btn" id="saveGoalBtn">Save Goal</button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>CodeTrack © 2026 | Built with HTML, CSS and JavaScript</p>
+        </footer>
+
+    </main>
+</div>
+<div class="modal" id="problemModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle">Add New Problem</h2>
+                <p>Enter your coding practice details.</p>
+            </div>
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+        </div>
+
+        <form id="problemForm">
+            <input type="hidden" id="editId">
+
+            <label for="problemName">Problem Name</label>
+            <input type="text" id="problemName"
+                   placeholder="e.g. Two Sum" required>
+
+            <label for="problemTopic">Topic</label>
+            <input type="text" id="problemTopic"
+                   placeholder="e.g. Arrays" required>
+
+            <label for="problemDifficulty">Difficulty</label>
+            <select id="problemDifficulty" required>
+                <option value="">Select difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <label for="problemPlatform">Platform</label>
+            <select id="problemPlatform" required>
+                <option value="">Select platform</option>
+                <option value="LeetCode">LeetCode</option>
+                <option value="GeeksforGeeks">GeeksforGeeks</option>
+                <option value="CodeChef">CodeChef</option>
+                <option value="HackerRank">HackerRank</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="problemDate">Date Solved</label>
+            <input type="date" id="problemDate" required>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelBtn">
+                    Cancel
+                </button>
+                <button type="submit" class="primary-btn" id="submitBtn">
+                    Save Problem
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
